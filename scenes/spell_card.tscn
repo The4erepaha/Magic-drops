@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://cyi0etg4wtbbv"]
+
+[ext_resource type="Script" uid="uid://bs8atay5tv7l6" path="res://scripts/spell_card.gd" id="1_a47th"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_ygiu2"]
+font_size = 7
+
+[sub_resource type="LabelSettings" id="LabelSettings_wofu5"]
+font_size = 7
+
+[node name="SpellCard" type="Control" unique_id=1499914141]
+custom_minimum_size = Vector2(50, 69)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 50.0
+offset_bottom = 69.0
+scale = Vector2(4, 4)
+script = ExtResource("1_a47th")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=402521604]
+layout_mode = 0
+offset_right = 50.0
+offset_bottom = 69.0
+color = Color(0, 0, 0, 1)
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=154602532]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 15.0
+offset_right = 45.0
+offset_bottom = 55.0
+expand_mode = 1
+
+[node name="NameSpell" type="Label" parent="." unique_id=257707615]
+layout_mode = 0
+offset_right = 50.0
+offset_bottom = 11.0
+label_settings = SubResource("LabelSettings_ygiu2")
+horizontal_alignment = 1
+
+[node name="Rarity" type="Label" parent="." unique_id=2133555791]
+layout_mode = 0
+offset_top = 58.0
+offset_right = 50.0
+offset_bottom = 69.0
+label_settings = SubResource("LabelSettings_wofu5")
+horizontal_alignment = 1

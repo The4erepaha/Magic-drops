@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://b74pes08iboes"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_ygiu2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_58wyi"]
+size = Vector2(150, 125)
+
+[sub_resource type="LabelSettings" id="LabelSettings_ygiu2"]
+font_color = Color(0, 0, 0, 1)
+
+[node name="Chest" type="Node2D" unique_id=35277840]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=879297376]
+position = Vector2(74.75, 61.750004)
+scale = Vector2(150.5, 124.50001)
+texture = SubResource("CanvasTexture_ygiu2")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1739436691]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=689081975]
+position = Vector2(74, 61.5)
+shape = SubResource("RectangleShape2D_58wyi")
+
+[node name="Label" type="Label" parent="." unique_id=406575927]
+offset_right = 151.0
+offset_bottom = 122.0
+text = "cheast"
+label_settings = SubResource("LabelSettings_ygiu2")
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://cvkcqfaud4163"]
+
+[ext_resource type="Texture2D" uid="uid://bodg00372jnmc" path="res://sprites/menu fon.png" id="1_0wfyh"]
+[ext_resource type="PackedScene" uid="uid://b74pes08iboes" path="res://scenes/chest.tscn" id="1_o5qli"]
+[ext_resource type="Script" uid="uid://orloi48ulf3q" path="res://scenes/main.gd" id="1_sugp2"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_wofu5"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_ygiu2"]
+
+[node name="Main" type="Node2D" unique_id=80249370]
+script = ExtResource("1_sugp2")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=491943538]
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("1_0wfyh")
+
+[node name="CLickButt" type="Button" parent="." unique_id=1530991814]
+offset_left = 241.0
+offset_top = 366.0
+offset_right = 429.0
+offset_bottom = 418.0
+text = "click"
+
+[node name="Label" type="Label" parent="CLickButt" unique_id=250171593]
+layout_mode = 0
+offset_left = 2.0
+offset_top = -74.0
+offset_right = 184.0
+offset_bottom = -24.0
+label_settings = SubResource("LabelSettings_wofu5")
+
+[node name="BuyButt" type="Button" parent="." unique_id=1572436547]
+offset_left = 243.0
+offset_top = 457.0
+offset_right = 431.0
+offset_bottom = 509.0
+text = "buy chest 
+"
+
+[node name="Label" type="Label" parent="BuyButt" unique_id=805333012]
+layout_mode = 0
+offset_left = 189.0
+offset_top = 3.0
+offset_right = 375.0
+offset_bottom = 49.0
+text = "10 click = 1 chest"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Active chest" type="Button" parent="." unique_id=179376748]
+offset_left = 248.0
+offset_top = 539.0
+offset_right = 436.0
+offset_bottom = 591.0
+text = "active chest
+
+"
+
+[node name="BalanceChest" type="Label" parent="Active chest" unique_id=1473802999]
+layout_mode = 0
+offset_left = 208.0
+offset_top = 3.0
+offset_right = 368.0
+offset_bottom = 49.0
+text = "chest:"
+label_settings = SubResource("LabelSettings_ygiu2")
+vertical_alignment = 1
+
+[node name="Chest" parent="." unique_id=35277840 instance=ExtResource("1_o5qli")]
+position = Vector2(488, 232)
+
+[connection signal="pressed" from="CLickButt" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="BuyButt" to="." method="_on_buy_butt_pressed"]
+[connection signal="pressed" from="Active chest" to="." method="_on_active_chest_pressed"]
+[connection signal="pressed" from="Active chest" to="." method="_on_buy_butt_pressed"]
+[connection signal="hidden" from="Chest" to="." method="_on_chest_hidden"]

@@ -8,7 +8,12 @@ var drops = [       # массив под предметы, preload - очень
 	{"name": "iceball", "rarity": "rare", "icon": preload("res://sprites/iceball_icon.png")},
 	{"name": "stormshield", "rarity": "epic", "icon": preload("res://sprites/stormshield_icon.png")},
 	{"name": "tornado", "rarity": "common", "icon": preload("res://sprites/tornado_icon.png")},
-	{"name": "weater", "rarity": "epic", "icon": preload("res://sprites/weater_icon.png")}
+	{"name": "weater", "rarity": "epic", "icon": preload("res://sprites/weater_icon.png")},
+	{"name": "fireball tier 2", "rarity": "legendary", "icon": preload("res://sprites/fireball_tier2_icon.png")},
+	{"name": "forest", "rarity": "rare", "icon": preload("res://sprites/forest_icon.png")},
+	{"name": "iceball tier 2", "rarity": "legendary", "icon": preload("res://sprites/iceball_tier2_icon.png")},
+	{"name": "stormshield tier 2", "rarity": "legendary", "icon": preload("res://sprites/stormshield_tier2_icon.png")},
+	{"name": "tornado tier 2", "rarity": "legendary", "icon": preload("res://sprites/tornado_tier2_icon.png")}
 	]   
 
 var inventory = []

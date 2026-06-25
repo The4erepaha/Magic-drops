@@ -1,10 +1,20 @@
 [gd_scene format=3 uid="uid://cvkcqfaud4163"]
 
-[ext_resource type="Texture2D" uid="uid://bodg00372jnmc" path="res://sprites/menu fon.png" id="1_0wfyh"]
 [ext_resource type="PackedScene" uid="uid://b74pes08iboes" path="res://scenes/chest.tscn" id="1_o5qli"]
 [ext_resource type="Script" uid="uid://orloi48ulf3q" path="res://scripts/main.gd" id="1_sugp2"]
+[ext_resource type="Texture2D" uid="uid://cu4xjbghhxo0h" path="res://sprites/menu fon3.png" id="2_tefeu"]
 [ext_resource type="PackedScene" uid="uid://cyi0etg4wtbbv" path="res://scenes/spell_card.tscn" id="4_jyhfs"]
 [ext_resource type="PackedScene" uid="uid://biv8nrl284clk" path="res://scenes/grimoire.tscn" id="5_tbgi4"]
+[ext_resource type="Texture2D" uid="uid://qae3t332fj1m" path="res://sprites/but_texture.png" id="5_tefeu"]
+[ext_resource type="Texture2D" uid="uid://c52rfljybnjdr" path="res://sprites/btn_texture2.png" id="7_o6xl0"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_k4pmm"]
+outline_size = 7
+outline_color = Color(0.4392157, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_o6xl0"]
+font_color = Color(0.56078434, 0, 0, 1)
+outline_size = 4
 
 [node name="Main" type="Node2D" unique_id=80249370]
 script = ExtResource("1_sugp2")
@@ -12,33 +22,40 @@ script = ExtResource("1_sugp2")
 [node name="TextureRect" type="TextureRect" parent="." unique_id=491943538]
 offset_right = 40.0
 offset_bottom = 40.0
-texture = ExtResource("1_0wfyh")
+texture = ExtResource("2_tefeu")
 
 [node name="Chest" parent="." unique_id=35277840 instance=ExtResource("1_o5qli")]
-position = Vector2(478, 226)
+position = Vector2(502, 278)
 
 [node name="open" type="Button" parent="Chest" unique_id=368880017]
-offset_top = 133.0
-offset_right = 151.0
-offset_bottom = 164.0
+offset_left = -14.0
+offset_top = 135.0
+offset_right = 160.0
+offset_bottom = 192.0
 text = "open"
+icon = ExtResource("5_tefeu")
+icon_alignment = 1
 
 [node name="UI" type="Node2D" parent="." unique_id=1406864767]
 
 [node name="buy" type="Button" parent="UI" unique_id=1197091174]
-offset_left = 715.0
-offset_top = 405.0
-offset_right = 881.0
-offset_bottom = 454.0
+offset_left = 727.0
+offset_top = 413.0
+offset_right = 893.0
+offset_bottom = 462.0
 text = "buy chest
 "
+icon = ExtResource("5_tefeu")
+icon_alignment = 1
 
 [node name="shopTest" type="Label" parent="UI" unique_id=110849376]
 offset_left = 727.0
-offset_top = 466.0
-offset_right = 867.0
-offset_bottom = 489.0
+offset_top = 375.0
+offset_right = 893.0
+offset_bottom = 402.0
 text = "10 points = 1chest"
+label_settings = SubResource("LabelSettings_k4pmm")
+horizontal_alignment = 1
 
 [node name="drop" type="Label" parent="UI" unique_id=1343153980]
 offset_left = 481.0
@@ -54,16 +71,20 @@ offset_bottom = 278.0
 
 [node name="click" type="Button" parent="UI" unique_id=129310484]
 offset_left = 259.0
-offset_top = 405.0
+offset_top = 409.0
 offset_right = 425.0
-offset_bottom = 454.0
+offset_bottom = 458.0
 text = "work!"
+icon = ExtResource("5_tefeu")
+icon_alignment = 1
 
 [node name="Balance" type="Label" parent="UI/click" unique_id=456466139]
 layout_mode = 0
-offset_top = -63.0
+offset_top = -34.0
 offset_right = 167.0
-offset_bottom = 4.0
+offset_bottom = -11.0
+label_settings = SubResource("LabelSettings_o6xl0")
+horizontal_alignment = 1
 
 [node name="claim" type="Button" parent="UI" unique_id=1826658091]
 offset_left = 488.0
@@ -71,8 +92,11 @@ offset_top = 491.0
 offset_right = 655.0
 offset_bottom = 536.0
 text = "claim"
+icon = ExtResource("5_tefeu")
+icon_alignment = 1
 
 [node name="Grimoire" parent="UI" unique_id=1142036671 instance=ExtResource("5_tbgi4")]
+visible = false
 offset_left = 9.0
 offset_top = 22.0
 offset_right = 959.0
@@ -84,6 +108,8 @@ offset_top = 573.0
 offset_right = 770.0
 offset_bottom = 621.0
 text = "open grimoire"
+icon = ExtResource("7_o6xl0")
+icon_alignment = 1
 
 [node name="closeGri" type="Button" parent="UI" unique_id=94995131]
 offset_left = 381.0
@@ -92,13 +118,17 @@ offset_right = 770.0
 offset_bottom = 621.0
 text = "close
 "
+icon = ExtResource("7_o6xl0")
+icon_alignment = 1
 
 [node name="ExitB" type="Button" parent="." unique_id=435430352]
-offset_left = 1010.0
-offset_top = 17.0
-offset_right = 1132.0
-offset_bottom = 60.0
+offset_left = 976.0
+offset_top = 16.0
+offset_right = 1150.0
+offset_bottom = 73.0
 text = "EXIT"
+icon = ExtResource("5_tefeu")
+icon_alignment = 1
 
 [connection signal="pressed" from="Chest/open" to="." method="_on_open_pressed"]
 [connection signal="pressed" from="UI/buy" to="." method="_on_buy_pressed"]
